@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FDF5E8">
+<title>Loadly — لوحة التحكم</title>
+<link rel="icon" href="app-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FDF5E8; --cream-2:#FFFCF3;
+  --blue:#2E86C8; --blue-deep:#1F6BA6; --blue-soft:#E2F0FA;
+  --navy:#0B274C; --navy-soft:#41556D;
+  --green:#3FA96F; --red:#D0453B; --amber:#F2C14E;
+  --r:22px;
+  --shadow:0 18px 40px -26px rgba(34,48,60,.55);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  background:var(--cream);color:var(--navy);line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+img{max-width:100%}
+h1,h2,h3{margin:0;line-height:1.35;font-weight:800;letter-spacing:-.2px}
+p{margin:0}
+.wrap{width:min(760px,100% - 32px);margin-inline:auto;padding:26px 0 60px}
+header.top{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+header.top img{width:46px;height:46px;display:block}
+header.top .t{font-weight:900;font-size:1.25rem;line-height:1.2}
+header.top .s{font-size:.8rem;color:var(--navy-soft);font-weight:600}
+header.top .who{margin-inline-start:auto;text-align:end;font-size:.78rem;color:var(--navy-soft)}
+.card{
+  background:var(--cream-2);border:1px solid rgba(34,48,60,.08);
+  border-radius:var(--r);padding:22px;box-shadow:var(--shadow);margin-bottom:18px;
+}
+.card h2{font-size:1.02rem;margin-bottom:4px}
+.card .hint{font-size:.8rem;color:var(--navy-soft);margin-bottom:14px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:0;border-radius:999px;font-family:inherit;font-weight:800;font-size:.95rem;
+  padding:12px 24px;cursor:pointer;transition:transform .15s ease,background .15s ease,opacity .15s;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 12px 24px -16px rgba(46,134,200,.95)}
+.btn-primary:hover:not(:disabled){background:var(--blue-deep)}
+.btn-ghost{background:#fff;color:var(--navy);border:1px solid rgba(34,48,60,.14)}
+.btn-wide{width:100%}
+.center{text-align:center}
+.center .btn{margin-top:6px}
+.gate-ico{width:64px;height:64px;margin:0 auto 10px;display:grid;place-items:center;border-radius:20px;background:var(--blue-soft);color:var(--blue-deep)}
+.gate-ico svg{width:30px;height:30px}
+.field{width:100%;font-family:inherit;font-size:1rem;color:var(--navy);
+  background:#fff;border:1.5px solid rgba(34,48,60,.14);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.field:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(46,134,200,.15)}
+textarea.field{min-height:88px;resize:vertical;line-height:1.7}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.status{font-size:.83rem;font-weight:700;margin-top:10px;min-height:1.4em}
+.status.ok{color:var(--green)}
+.status.err{color:var(--red)}
+.status.wait{color:var(--navy-soft)}
+/* switch */
+.switch-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.switch-row>div:last-child{flex:1;min-width:190px}
+.switch{
+  --w:78px;--h:42px;
+  position:relative;width:var(--w);height:var(--h);border-radius:999px;border:0;cursor:pointer;
+  background:#CFD8DE;transition:background .2s ease;flex:0 0 auto;
+}
+.switch[aria-checked="true"]{background:var(--green)}
+.switch::after{
+  content:"";position:absolute;top:4px;inset-inline-start:4px;width:34px;height:34px;border-radius:50%;
+  background:#fff;box-shadow:0 2px 6px rgba(11,39,76,.25);transition:inset-inline-start .2s ease;
+}
+.switch[aria-checked="true"]::after{inset-inline-start:calc(var(--w) - 38px)}
+.switch:disabled{opacity:.6;cursor:not-allowed}
+.state-txt{font-weight:900;font-size:1.15rem}
+.state-txt.on{color:var(--green)}
+.state-txt.off{color:var(--red)}
+.live{display:grid;gap:10px}
+.live-row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed rgba(34,48,60,.12);font-size:.9rem}
+.live-row:last-child{border-bottom:0}
+.live-row b{font-weight:800}
+.live-row .v{color:var(--navy-soft);font-weight:700;text-align:end;word-break:break-word}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--blue-soft);color:var(--blue-deep)}
+.pill.live-on{background:rgba(63,169,111,.14);color:#2C7F53}
+.pill.live-off{background:rgba(208,69,59,.13);color:#A9342C}
+.note{font-size:.78rem;color:var(--navy-soft)}
+.banner{background:#FFF6DC;border:1px solid rgba(242,193,78,.6);color:#7A5A12;border-radius:16px;padding:14px 16px;font-size:.85rem;font-weight:700;margin-bottom:18px}
+footer{margin-top:26px;font-size:.74rem;color:#8A98A4;text-align:center}
+[hidden]{display:none !important}
+@media (max-width:560px){
+  .wrap{width:min(760px,100% - 24px);padding-top:18px}
+  .card{padding:18px}
+  .live-row{flex-direction:column;gap:2px}
+  .live-row .v{text-align:start}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <img src="app-icon.png" alt="">
+    <div>
+      <div class="t">لوحة تحكم Loadly</div>
+      <div class="s">إدارة حالة التطبيق والإشعارات</div>
+    </div>
+    <div class="who" id="who" hidden>
+      <div id="whoEmail"></div>
+      <button class="btn btn-ghost" id="signOutBtn" style="padding:6px 14px;font-size:.8rem;margin-top:6px">خروج</button>
+    </div>
+  </header>
+
+  <!-- ===== 0. no config yet ===== -->
+  <section id="setup" hidden>
+    <div class="banner">
+      الصفحة لسه محتاجة إعدادات Firebase. لازم تتحط الـ config في أول السكربت (FIREBASE_CONFIG) قبل ما أي حاجة تشتغل.
+    </div>
+    <div class="card center">
+      <h2>مفيش إعدادات</h2>
+      <p class="hint">بعد ما تحط الـ apiKey و projectId و appId، الصفحة هتشتغل وتطلب تسجيل الدخول بجوجل.</p>
+    </div>
+  </section>
+
+  <!-- ===== 1. sign in ===== -->
+  <section id="gate" hidden>
+    <div class="card center">
+      <div class="gate-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      </div>
+      <h2>تسجيل الدخول</h2>
+      <p class="hint">الصفحة دي لصاحب التطبيق بس. سجّل بحساب جوجل المصرّح له.</p>
+      <button class="btn btn-primary" id="signInBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>
+        الدخول بجوجل
+      </button>
+      <p class="status" id="gateStatus" role="status"></p>
+    </div>
+  </section>
+
+  <!-- ===== 2. not allowed ===== -->
+  <section id="denied" hidden>
+    <div class="card center">
+      <div class="gate-ico" style="background:rgba(208,69,59,.12);color:#A9342C">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/></svg>
+      </div>
+      <h2>الحساب ده مش مصرّح له</h2>
+      <p class="hint">مفيش أي بيانات أو إعدادات متاحة للحساب ده. جرّب تدخل بالحساب الصح.</p>
+      <button class="btn btn-ghost" id="retryBtn">تسجيل الدخول بحساب تاني</button>
+    </div>
+  </section>
+
+  <!-- ===== 3. panel ===== -->
+  <section id="panel" hidden>
+
+    <div class="card">
+      <h2>حالة التطبيق</h2>
+      <p class="hint">المفتاح ده هو اللي بيقفل التطبيق للناس أو يشغّله. الحفظ بيحصل لحظة ما تغيّره.</p>
+      <div class="switch-row">
+        <button class="switch" id="enabledSwitch" role="switch" aria-checked="false" aria-label="حالة التطبيق" disabled></button>
+        <div>
+          <div class="state-txt" id="stateTxt">…</div>
+          <div class="note" id="stateNote">بيقرا القيمة الحالية من Firestore</div>
+        </div>
+      </div>
+      <p class="status" id="enabledStatus" role="status"></p>
+    </div>
+
+    <div class="card">
+      <h2>الرسالة اللي بتظهر للمستخدم</h2>
+      <p class="hint">بتظهر جوه التطبيق لما يكون مقفول، أو لما يكون مطلوب منه يحدّث.</p>
+      <textarea class="field" id="messageInput" placeholder="مثال: التطبيق متوقف مؤقتاً للصيانة، رجّع بعد شوية."></textarea>
+      <div class="row">
+        <button class="btn btn-primary" id="saveMessageBtn" disabled>حفظ الرسالة</button>
+      </div>
+      <p class="status" id="messageStatus" role="status"></p>
+    </div>
+
+    <div class="card">
+      <h2>أقل إصدار مسموح</h2>
+      <p class="hint">رقم versionCode. أي نسخة أقل منه هيتطلب منها التحديث.</p>
+      <input class="field" id="minVersionInput" type="number" inputmode="numeric" min="0" step="1" placeholder="مثال: 3">
+      <div class="row">
+        <button class="btn btn-primary" id="saveMinBtn" disabled>حفظ أقل إصدار</button>
+      </div>
+      <p class="status" id="minStatus" role="status"></p>
+    </div>
+
+    <div class="card">
+      <h2>القيم الحالية في Firestore</h2>
+      <p class="hint">دي القيم اللي المستخدمين بياخدوها فعلاً دلوقتي، بتتحدّث لوحدها.</p>
+      <div class="live">
+        <div class="live-row"><span>enabled</span><span class="v" id="liveEnabled">—</span></div>
+        <div class="live-row"><span>message</span><span class="v" id="liveMessage">—</span></div>
+        <div class="live-row"><span>minVersionCode</span><span class="v" id="liveMin">—</span></div>
+      </div>
+      <p class="status wait" id="liveStatus" role="status">بيحاول يقرا…</p>
+    </div>
+
+    <div class="card">
+      <h2>إشعار لكل المستخدمين</h2>
+      <p class="hint">بيفتح مُنشئ الإشعارات في Firebase Console على توبيك all في تاب جديد.</p>
+      <button class="btn btn-ghost" id="notifBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        افتح مُنشئ الإشعارات
+      </button>
+      <p class="status wait" id="notifUrl" style="font-size:.72rem;direction:ltr;text-align:left;word-break:break-all"></p>
+    </div>
+
+  </section>
+
+  <footer>صفحة خاصة · مش مربوطة بالموقع العام · كل تعديل بيتحفظ في Firestore وبيتأكد على الشاشة</footer>
+</div>
+
+<script>
+  // fallback if the Firebase modules never load
+  window.__panelBooted = false;
+  setTimeout(function(){
+    if (window.__panelBooted) return;
+    var g = document.getElementById('gateStatus');
+    var setup = document.getElementById('setup');
+    if (g) { g.className = 'status err'; g.textContent = 'تعذر تحميل Firebase. اتأكد من الاتصال بالإنترنت وحاول تحدّث الصفحة.'; }
+    if (setup) setup.hidden = false;
+  }, 12000);
+</script>
+
+<script type="module">
+/* =========================================================================
+   إعدادات Firebase — تُملأ من Firebase Console (Project settings → Your apps)
+   ⚠️ مكانها هنا وخلاص. مفيش أي قيمة بتتخترع.
+   ========================================================================= */
+const FIREBASE_CONFIG = {
+  apiKey: "",              // ← apiKey
+  authDomain: "",          // ← authDomain
+  projectId: "",           // ← projectId
+  appId: "",               // ← appId
+  messagingSenderId: ""    // ← messagingSenderId
+};
+
+/* الحساب الوحيد المسموح له */
+const ALLOWED_EMAIL = "yassermohammedfi@gmail.com";
+const DOC_PATH = ["config", "global"];   // collection config / document global
+/* ========================================================================= */
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {
+  getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {
+  getFirestore, doc, onSnapshot, setDoc
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const $ = (id) => document.getElementById(id);
+const CONFIG_READY = !!(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId && FIREBASE_CONFIG.appId);
+
+function show(id){
+  ["setup","gate","denied","panel"].forEach(k => { const n = $(k); if (n) n.hidden = (k !== id); });
+}
+function setStatus(el, text, kind){
+  if (!el) return;
+  el.textContent = text || "";
+  el.className = "status" + (kind ? " " + kind : "");
+}
+function nowTime(){
+  return new Date().toLocaleTimeString("ar-EG", {hour:"2-digit", minute:"2-digit", second:"2-digit"});
+}
+function humanError(e){
+  if (!e) return "حصل خطأ غير معروف";
+  const code = e.code || "";
+  if (code === "permission-denied") return "Firestore رفض العملية (permission-denied). راجع الـ rules.";
+  if (code === "unavailable") return "مفيش اتصال بـ Firestore دلوقتي. جرّب تاني.";
+  if (code === "auth/popup-closed-by-user") return "اتقفلت نافذة تسجيل الدخول قبل ما تكمّل.";
+  if (code === "auth/unauthorized-domain") return "الدومين ده مش مضاف في Firebase Auth → Authorized domains.";
+  if (code === "auth/popup-blocked") return "المتصفح منع النافذة. اسمح بالنوافذ المنبثقة وجرّب تاني.";
+  return (code ? code + " — " : "") + (e.message || "حصل خطأ");
+}
+
+window.__panelBooted = true;
+
+if (!CONFIG_READY){
+  show("setup");
+} else {
+  const app = initializeApp(FIREBASE_CONFIG);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const globalRef = doc(db, ...DOC_PATH);
+  let unsubscribe = null;
+  let latest = null;
+  let deniedPending = false;
+
+  show("gate");
+
+  /* ---------- sign in / out ---------- */
+  $("signInBtn").addEventListener("click", async () => {
+    setStatus($("gateStatus"), "بيفتح نافذة جوجل…", "wait");
+    try {
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: "select_account" });
+      await signInWithPopup(auth, provider);
+    } catch (e) {
+      setStatus($("gateStatus"), humanError(e), "err");
+    }
+  });
+  $("retryBtn").addEventListener("click", async () => {
+    deniedPending = false;
+    try { await signOut(auth); } catch (e) {}
+    show("gate");
+  });
+  $("signOutBtn").addEventListener("click", async () => {
+    if (unsubscribe) { unsubscribe(); unsubscribe = null; }
+    try { await signOut(auth); } catch (e) {}
+  });
+
+  /* ---------- gate ---------- */
+  onAuthStateChanged(auth, async (user) => {
+    if (!user){
+      if (unsubscribe) { unsubscribe(); unsubscribe = null; }
+      $("who").hidden = true;
+      if (deniedPending) { show("denied"); return; }
+      show("gate");
+      return;
+    }
+    const email = (user.email || "").toLowerCase();
+    if (email !== ALLOWED_EMAIL || !user.emailVerified){
+      if (unsubscribe) { unsubscribe(); unsubscribe = null; }
+      deniedPending = true;
+      show("denied");
+      try { await signOut(auth); } catch (e) {}
+      $("who").hidden = true;
+      return;
+    }
+    deniedPending = false;
+    $("whoEmail").textContent = user.email;
+    $("who").hidden = false;
+    show("panel");
+    startLive();
+  });
+
+  /* ---------- live values ---------- */
+  function startLive(){
+    if (unsubscribe) return;
+    setStatus($("liveStatus"), "بيقرا…", "wait");
+    unsubscribe = onSnapshot(globalRef, (snap) => {
+      latest = snap.exists() ? snap.data() : {};
+      render(latest);
+      setStatus($("liveStatus"), "محدّث " + nowTime(), "ok");
+    }, (e) => {
+      setStatus($("liveStatus"), humanError(e), "err");
+    });
+  }
+
+  function render(data){
+    const enabled = data.enabled === true;
+    const sw = $("enabledSwitch");
+    sw.disabled = false;
+    sw.setAttribute("aria-checked", enabled ? "true" : "false");
+    const t = $("stateTxt");
+    t.textContent = enabled ? "التطبيق شغال" : "التطبيق مقفول";
+    t.className = "state-txt " + (enabled ? "on" : "off");
+    $("stateNote").textContent = enabled ? "المستخدمين بيدخلوا التطبيق عادي." : "التطبيق واقف للناس، والرسالة اللي تحت هي اللي بتظهر لهم.";
+
+    $("liveEnabled").textContent = (typeof data.enabled === "boolean") ? String(data.enabled) : "مش متسجّلة";
+    $("liveMessage").textContent = (typeof data.message === "string" && data.message) ? data.message : "—";
+    $("liveMin").textContent = (typeof data.minVersionCode === "number") ? String(data.minVersionCode) : "مش متسجّل";
+
+    if (document.activeElement !== $("messageInput")) $("messageInput").value = (data.message || "");
+    if (document.activeElement !== $("minVersionInput")) $("minVersionInput").value =
+      (typeof data.minVersionCode === "number") ? String(data.minVersionCode) : "";
+    $("saveMessageBtn").disabled = false;
+    $("saveMinBtn").disabled = false;
+  }
+
+  /* ---------- writes ---------- */
+  async function write(fields, btn, statusEl, okText){
+    if (btn){ btn.disabled = true; }
+    setStatus(statusEl, "بيحفظ…", "wait");
+    try {
+      await setDoc(globalRef, fields, { merge: true });
+      setStatus(statusEl, okText + " · " + nowTime(), "ok");
+    } catch (e) {
+      setStatus(statusEl, "ماحصلش الحفظ: " + humanError(e), "err");
+    } finally {
+      if (btn){ btn.disabled = false; }
+    }
+  }
+
+  $("enabledSwitch").addEventListener("click", async () => {
+    const sw = $("enabledSwitch");
+    const next = sw.getAttribute("aria-checked") !== "true";
+    sw.setAttribute("aria-checked", next ? "true" : "false");
+    sw.disabled = true;
+    setStatus($("enabledStatus"), "بيحفظ…", "wait");
+    try {
+      await setDoc(globalRef, { enabled: next }, { merge: true });
+      setStatus($("enabledStatus"), (next ? "اتفتح التطبيق" : "اتقفل التطبيق") + " · " + nowTime(), "ok");
+    } catch (e) {
+      sw.setAttribute("aria-checked", next ? "false" : "true");   // رجّع الحالة القديمة
+      setStatus($("enabledStatus"), "ماحصلش الحفظ: " + humanError(e), "err");
+    } finally {
+      sw.disabled = false;
+    }
+  });
+
+  $("saveMessageBtn").addEventListener("click", () => {
+    const msg = $("messageInput").value.trim();
+    write({ message: msg }, $("saveMessageBtn"), $("messageStatus"), "اتحفظت الرسالة");
+  });
+
+  $("saveMinBtn").addEventListener("click", () => {
+    const raw = $("minVersionInput").value.trim();
+    const num = Number(raw);
+    if (raw === "" || !Number.isInteger(num) || num < 0){
+      setStatus($("minStatus"), "اكتب رقم صحيح (versionCode) قبل الحفظ.", "err");
+      return;
+    }
+    write({ minVersionCode: num }, $("saveMinBtn"), $("minStatus"), "اتحفظ أقل إصدار: " + num);
+  });
+
+  /* ---------- notifications composer ---------- */
+  const notifUrl = "https://console.firebase.google.com/project/" + FIREBASE_CONFIG.projectId + "/notification";
+  $("notifUrl").textContent = notifUrl;
+  $("notifBtn").addEventListener("click", () => {
+    window.open(notifUrl, "_blank", "noopener");
+  });
+}
+</script>
+</body>
+</html>
