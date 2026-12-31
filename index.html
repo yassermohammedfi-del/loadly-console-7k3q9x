@@ -25,13 +25,12 @@
 body{
   margin:0;font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
   background:var(--cream);color:var(--navy);line-height:1.8;
-  -webkit-font-smoothing:antialiased;
-  min-height:100vh;
+  -webkit-font-smoothing:antialiased;min-height:100vh;
 }
 img{max-width:100%}
 h1,h2,h3{margin:0;line-height:1.35;font-weight:800;letter-spacing:-.2px}
 p{margin:0}
-.wrap{width:min(760px,100% - 32px);margin-inline:auto;padding:26px 0 60px}
+.wrap{width:min(820px,100% - 32px);margin-inline:auto;padding:26px 0 60px}
 header.top{display:flex;align-items:center;gap:12px;margin-bottom:26px}
 header.top img{width:46px;height:46px;display:block}
 header.top .t{font-weight:900;font-size:1.25rem;line-height:1.2}
@@ -53,26 +52,24 @@ header.top .who{margin-inline-start:auto;text-align:end;font-size:.78rem;color:v
 .btn-primary{background:var(--blue);color:#fff;box-shadow:0 12px 24px -16px rgba(46,134,200,.95)}
 .btn-primary:hover:not(:disabled){background:var(--blue-deep)}
 .btn-ghost{background:#fff;color:var(--navy);border:1px solid rgba(34,48,60,.14)}
-.btn-wide{width:100%}
+.btn-danger{background:#fff;color:var(--red);border:1px solid rgba(208,69,59,.4)}
 .center{text-align:center}
-.center .btn{margin-top:6px}
 .gate-ico{width:64px;height:64px;margin:0 auto 10px;display:grid;place-items:center;border-radius:20px;background:var(--blue-soft);color:var(--blue-deep)}
 .gate-ico svg{width:30px;height:30px}
 .field{width:100%;font-family:inherit;font-size:1rem;color:var(--navy);
   background:#fff;border:1.5px solid rgba(34,48,60,.14);border-radius:14px;padding:12px 14px;margin-bottom:12px}
 .field:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(46,134,200,.15)}
-textarea.field{min-height:88px;resize:vertical;line-height:1.7}
+textarea.field{min-height:84px;resize:vertical;line-height:1.7}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .status{font-size:.83rem;font-weight:700;margin-top:10px;min-height:1.4em}
 .status.ok{color:var(--green)}
 .status.err{color:var(--red)}
 .status.wait{color:var(--navy-soft)}
 /* switch */
-.switch-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.switch-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
 .switch-row>div:last-child{flex:1;min-width:190px}
 .switch{
-  --w:78px;--h:42px;
-  position:relative;width:var(--w);height:var(--h);border-radius:999px;border:0;cursor:pointer;
+  --w:78px;--h:42px;position:relative;width:var(--w);height:var(--h);border-radius:999px;border:0;cursor:pointer;
   background:#CFD8DE;transition:background .2s ease;flex:0 0 auto;
 }
 .switch[aria-checked="true"]{background:var(--green)}
@@ -85,23 +82,61 @@ textarea.field{min-height:88px;resize:vertical;line-height:1.7}
 .state-txt{font-weight:900;font-size:1.15rem}
 .state-txt.on{color:var(--green)}
 .state-txt.off{color:var(--red)}
-.live{display:grid;gap:10px}
-.live-row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed rgba(34,48,60,.12);font-size:.9rem}
-.live-row:last-child{border-bottom:0}
-.live-row b{font-weight:800}
-.live-row .v{color:var(--navy-soft);font-weight:700;text-align:end;word-break:break-word}
+/* what the user sees */
+.seen{margin-top:6px;border-radius:16px;border:1px solid rgba(34,48,60,.1);background:#fff;padding:18px;text-align:center}
+.seen .lbl{font-size:.7rem;font-weight:800;color:#8A98A4;margin-bottom:8px;letter-spacing:.3px}
+.seen .head{font-size:1.05rem;font-weight:900;color:var(--navy);margin-bottom:6px}
+.seen .msg{font-size:.9rem;color:var(--navy-soft);white-space:pre-wrap}
+.seen.off{background:#FFF3F1;border-color:rgba(208,69,59,.25)}
+.seen.upd{background:#FFF8E4;border-color:rgba(242,193,78,.5)}
+/* preview phone */
+.preview-wrap{display:grid;grid-template-columns:220px 1fr;gap:22px;align-items:start}
+.phone{
+  width:220px;border-radius:30px;border:9px solid #12233A;background:#fff;overflow:hidden;
+  box-shadow:0 22px 40px -26px rgba(11,39,76,.7);position:relative;
+}
+.phone .notch{height:18px;background:#12233A;border-radius:0 0 12px 12px;width:88px;margin:0 auto}
+.phone .body{padding:14px 12px 18px;min-height:330px;display:flex;flex-direction:column;gap:10px}
+.phone .pbar{display:flex;align-items:center;gap:8px}
+.phone .pbar img{width:26px;height:26px}
+.phone .pbar b{font-size:.82rem;font-weight:900}
+.phone .banner{background:var(--sun);color:#4A3600;font-size:.66rem;font-weight:800;border-radius:9px;padding:6px 8px;text-align:center}
+.phone .ph-empty{flex:1;display:grid;place-content:center;text-align:center;gap:6px;color:var(--navy-soft);font-size:.75rem}
+.phone .ph-empty .big{font-size:.95rem;font-weight:900;color:var(--navy)}
+.phone .skeleton{display:grid;gap:7px;margin-top:4px}
+.phone .skeleton i{display:block;height:9px;border-radius:6px;background:#EDF1F5}
+.phone .skeleton i:nth-child(2){width:70%}
+.phone .skeleton i:nth-child(3){width:85%}
+.phone .skeleton i:nth-child(4){width:55%}
+.phone .pfoot{margin-top:auto;font-size:.62rem;color:#8A98A4;text-align:center}
+.pv-note{font-size:.82rem;color:var(--navy-soft)}
+.pv-state{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:8px}
+.pv-state.n{background:rgba(63,169,111,.14);color:#2C7F53}
+.pv-state.b{background:rgba(208,69,59,.13);color:#A9342C}
+.pv-state.u{background:rgba(242,193,78,.28);color:#7A5A12}
+.raw{margin-top:14px;font-size:.72rem;color:#8A98A4;direction:ltr;text-align:left;word-break:break-word}
+/* history */
+.hist{display:grid;gap:8px}
+.hist-row{display:flex;gap:10px;align-items:flex-start;font-size:.84rem;padding:9px 0;border-bottom:1px dashed rgba(34,48,60,.12)}
+.hist-row:last-child{border-bottom:0}
+.hist-row .when{color:#8A98A4;font-size:.74rem;min-width:96px;font-weight:700}
+.hist-row .what b{font-weight:800}
+.hist-row .what .arrow{color:#8A98A4;margin:0 4px}
+.hist-empty{font-size:.84rem;color:var(--navy-soft)}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--blue-soft);color:var(--blue-deep)}
-.pill.live-on{background:rgba(63,169,111,.14);color:#2C7F53}
-.pill.live-off{background:rgba(208,69,59,.13);color:#A9342C}
 .note{font-size:.78rem;color:var(--navy-soft)}
-.banner{background:#FFF6DC;border:1px solid rgba(242,193,78,.6);color:#7A5A12;border-radius:16px;padding:14px 16px;font-size:.85rem;font-weight:700;margin-bottom:18px}
+.banner-note{background:#FFF6DC;border:1px solid rgba(242,193,78,.6);color:#7A5A12;border-radius:16px;padding:14px 16px;font-size:.85rem;font-weight:700;margin-bottom:18px}
 footer{margin-top:26px;font-size:.74rem;color:#8A98A4;text-align:center}
 [hidden]{display:none !important}
+@media (max-width:760px){
+  .preview-wrap{grid-template-columns:1fr;justify-items:center}
+  .preview-wrap>div:last-child{width:100%}
+}
 @media (max-width:560px){
-  .wrap{width:min(760px,100% - 24px);padding-top:18px}
+  .wrap{width:min(820px,100% - 24px);padding-top:18px}
   .card{padding:18px}
-  .live-row{flex-direction:column;gap:2px}
-  .live-row .v{text-align:start}
+  .hist-row{flex-direction:column;gap:0}
+  .hist-row .when{min-width:0}
 }
 </style>
 </head>
@@ -112,7 +147,7 @@ footer{margin-top:26px;font-size:.74rem;color:#8A98A4;text-align:center}
     <img src="app-icon.png" alt="">
     <div>
       <div class="t">لوحة تحكم Loadly</div>
-      <div class="s">إدارة حالة التطبيق والإشعارات</div>
+      <div class="s">حالة التطبيق · الإصدار · البانر · الإشعارات</div>
     </div>
     <div class="who" id="who" hidden>
       <div id="whoEmail"></div>
@@ -122,7 +157,7 @@ footer{margin-top:26px;font-size:.74rem;color:#8A98A4;text-align:center}
 
   <!-- ===== 0. no config yet ===== -->
   <section id="setup" hidden>
-    <div class="banner">
+    <div class="banner-note">
       الصفحة لسه محتاجة إعدادات Firebase. لازم تتحط الـ config في أول السكربت (FIREBASE_CONFIG) قبل ما أي حاجة تشتغل.
     </div>
     <div class="card center">
@@ -162,9 +197,10 @@ footer{margin-top:26px;font-size:.74rem;color:#8A98A4;text-align:center}
   <!-- ===== 3. panel ===== -->
   <section id="panel" hidden>
 
+    <!-- 1. حالة التطبيق -->
     <div class="card">
       <h2>حالة التطبيق</h2>
-      <p class="hint">المفتاح ده هو اللي بيقفل التطبيق للناس أو يشغّله. الحفظ بيحصل لحظة ما تغيّره.</p>
+      <p class="hint">المفتاح ده بيقفل التطبيق للناس أو يشغّله، والرسالة هي اللي بتظهر لهم. الحفظ بيحصل لحظة ما تغيّر.</p>
       <div class="switch-row">
         <button class="switch" id="enabledSwitch" role="switch" aria-checked="false" aria-label="حالة التطبيق" disabled></button>
         <div>
@@ -173,42 +209,85 @@ footer{margin-top:26px;font-size:.74rem;color:#8A98A4;text-align:center}
         </div>
       </div>
       <p class="status" id="enabledStatus" role="status"></p>
-    </div>
 
-    <div class="card">
-      <h2>الرسالة اللي بتظهر للمستخدم</h2>
-      <p class="hint">بتظهر جوه التطبيق لما يكون مقفول، أو لما يكون مطلوب منه يحدّث.</p>
+      <label class="note" for="messageInput" style="display:block;margin-top:16px;margin-bottom:6px;font-weight:800">الرسالة اللي بتظهر للمستخدم</label>
       <textarea class="field" id="messageInput" placeholder="مثال: التطبيق متوقف مؤقتاً للصيانة، رجّع بعد شوية."></textarea>
-      <div class="row">
-        <button class="btn btn-primary" id="saveMessageBtn" disabled>حفظ الرسالة</button>
-      </div>
+      <div class="row"><button class="btn btn-primary" id="saveMessageBtn" disabled>حفظ الرسالة</button></div>
       <p class="status" id="messageStatus" role="status"></p>
+
+      <div class="seen off" id="blockedPreview">
+        <div class="lbl">زي ما المستخدم هيشوفها لما التطبيق يكون مقفول</div>
+        <div class="head" id="blockedHead">التطبيق مقفل بواسطة المطور</div>
+        <div class="msg" id="blockedMsg">—</div>
+      </div>
     </div>
 
+    <!-- 2. الإصدار -->
     <div class="card">
-      <h2>أقل إصدار مسموح</h2>
-      <p class="hint">رقم versionCode. أي نسخة أقل منه هيتطلب منها التحديث.</p>
-      <input class="field" id="minVersionInput" type="number" inputmode="numeric" min="0" step="1" placeholder="مثال: 3">
-      <div class="row">
-        <button class="btn btn-primary" id="saveMinBtn" disabled>حفظ أقل إصدار</button>
-      </div>
+      <h2>الإصدار</h2>
+      <p class="hint">أقل versionCode مسموح. أي نسخة أقل منه هيتطلب منها التحديث، والنص اللي تحت هو اللي هيظهر مع التحديث.</p>
+      <input class="field" id="minVersionInput" type="number" inputmode="numeric" min="0" step="1" placeholder="مثال: 16">
+      <div class="row"><button class="btn btn-primary" id="saveMinBtn" disabled>حفظ أقل إصدار</button></div>
       <p class="status" id="minStatus" role="status"></p>
-    </div>
 
-    <div class="card">
-      <h2>القيم الحالية في Firestore</h2>
-      <p class="hint">دي القيم اللي المستخدمين بياخدوها فعلاً دلوقتي، بتتحدّث لوحدها.</p>
-      <div class="live">
-        <div class="live-row"><span>enabled</span><span class="v" id="liveEnabled">—</span></div>
-        <div class="live-row"><span>message</span><span class="v" id="liveMessage">—</span></div>
-        <div class="live-row"><span>minVersionCode</span><span class="v" id="liveMin">—</span></div>
+      <div class="seen upd">
+        <div class="lbl">زي ما المستخدم هيشوفها لما يحتاج يحدّث</div>
+        <div class="head">محتاج تحديث</div>
+        <div class="msg" id="updateMsg">—</div>
+        <div class="note" id="updateMeta" style="margin-top:8px">—</div>
       </div>
-      <p class="status wait" id="liveStatus" role="status">بيحاول يقرا…</p>
     </div>
 
+    <!-- 3. البانر -->
+    <div class="card">
+      <h2>بانر جوه التطبيق</h2>
+      <p class="hint">لما يكون فيه كلام مكتوب هنا، التطبيق بيعرضه كشريط رفيع في الشاشة الرئيسية. لو فاضي، مفيش بانر خالص.</p>
+      <input class="field" id="bannerInput" type="text" maxlength="120" placeholder="مثال: فيه نسخة جديدة قريباً">
+      <div class="row">
+        <button class="btn btn-primary" id="saveBannerBtn" disabled>حفظ البانر</button>
+        <button class="btn btn-danger" id="clearBannerBtn" disabled>امسح البانر</button>
+      </div>
+      <p class="status" id="bannerStatus" role="status"></p>
+    </div>
+
+    <!-- 4. معاينة حية -->
+    <div class="card">
+      <h2>معاينة حية</h2>
+      <p class="hint">دي الشكل اللي المستخدم بيشوفه دلوقتي، متغيّرة على طول مع القيم اللي في Firestore.</p>
+      <div class="preview-wrap">
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="body" id="pvBody">
+            <div class="pbar"><img src="app-icon.png" alt=""><b>Loadly</b></div>
+            <div id="pvBanner" class="banner" hidden></div>
+            <div class="ph-empty" id="pvEmpty">
+              <span class="big">التطبيق شغال</span>
+              <span>المستخدم بيدخل عادي</span>
+            </div>
+            <div class="skeleton" id="pvSkeleton"><i></i><i></i><i></i><i></i></div>
+            <div class="pfoot">معاينة</div>
+          </div>
+        </div>
+        <div>
+          <div class="pv-state n" id="pvStatePill">شغال</div>
+          <p class="pv-note" id="pvNote">—</p>
+          <div class="raw" id="pvRaw">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. سجل -->
+    <div class="card">
+      <h2>سجل التغييرات</h2>
+      <p class="hint">آخر عشرة تغييرات اتعملت من الصفحة دي، بالوقت واللي اتغيّر.</p>
+      <div class="hist" id="histList"><div class="hist-empty">بيقرا…</div></div>
+      <p class="status wait" id="histStatus" role="status"></p>
+    </div>
+
+    <!-- 6. الإشعارات -->
     <div class="card">
       <h2>إشعار لكل المستخدمين</h2>
-      <p class="hint">بيفتح مُنشئ الإشعارات في Firebase Console على توبيك all في تاب جديد.</p>
+      <p class="hint">بيفتح مُنشئ الإشعارات في Firebase Console في تاب جديد. الإشعارات بتوصل لتوبيك <b>all</b>، وكل تثبيت للتطبيق مشترك فيه.</p>
       <button class="btn btn-ghost" id="notifBtn">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
         افتح مُنشئ الإشعارات
@@ -239,16 +318,24 @@ footer{margin-top:26px;font-size:.74rem;color:#8A98A4;text-align:center}
    ⚠️ مكانها هنا وخلاص. مفيش أي قيمة بتتخترع.
    ========================================================================= */
 const FIREBASE_CONFIG = {
-  apiKey: "",              // ← apiKey
-  authDomain: "",          // ← authDomain
-  projectId: "",           // ← projectId
-  appId: "",               // ← appId
-  messagingSenderId: ""    // ← messagingSenderId
+  apiKey: "AIzaSyCKzVyUfgeqmjUn6Us7oDawPn7PbFpvYVo",
+  authDomain: "loadly-4110c.firebaseapp.com",
+  projectId: "loadly-4110c",
+  storageBucket: "loadly-4110c.firebasestorage.app",
+  messagingSenderId: "867282116694",
+  appId: "1:867282116694:web:4778852c4d90acc2091bf7"
 };
 
 /* الحساب الوحيد المسموح له */
 const ALLOWED_EMAIL = "yassermohammedfi@gmail.com";
-const DOC_PATH = ["config", "global"];   // collection config / document global
+/* مسار مستند الإعدادات: config/global */
+const DOC_PATH = ["config", "global"];
+/* سجل التغييرات: collection config_history */
+const HISTORY_COLLECTION = "config_history";
+/* versionCode للإصدار المنشور حالياً — بيتغيّر لما تنشر نسخة جديدة */
+const CURRENT_VERSION_CODE = 15;
+/* العنوان اللي التطبيق بيعرضه لما يكون مقفول (زي ما هو في التطبيق) */
+const BLOCKED_HEADING = "التطبيق مقفل بواسطة المطور";
 /* ========================================================================= */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
@@ -256,7 +343,8 @@ import {
   getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import {
-  getFirestore, doc, onSnapshot, setDoc
+  getFirestore, doc, onSnapshot, setDoc, collection, query, orderBy, limit,
+  addDoc, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const $ = (id) => document.getElementById(id);
@@ -293,9 +381,14 @@ if (!CONFIG_READY){
   const auth = getAuth(app);
   const db = getFirestore(app);
   const globalRef = doc(db, ...DOC_PATH);
+  const historyQuery = query(collection(db, HISTORY_COLLECTION), orderBy("at", "desc"), limit(10));
+
   let unsubscribe = null;
+  let unsubscribeHist = null;
+  let histMode = "remote";           // remote | local
   let latest = null;
   let deniedPending = false;
+  let currentUser = null;
 
   show("gate");
 
@@ -316,14 +409,20 @@ if (!CONFIG_READY){
     show("gate");
   });
   $("signOutBtn").addEventListener("click", async () => {
-    if (unsubscribe) { unsubscribe(); unsubscribe = null; }
+    stopListeners();
     try { await signOut(auth); } catch (e) {}
   });
+
+  function stopListeners(){
+    if (unsubscribe) { unsubscribe(); unsubscribe = null; }
+    if (unsubscribeHist) { unsubscribeHist(); unsubscribeHist = null; }
+  }
 
   /* ---------- gate ---------- */
   onAuthStateChanged(auth, async (user) => {
     if (!user){
-      if (unsubscribe) { unsubscribe(); unsubscribe = null; }
+      stopListeners();
+      currentUser = null;
       $("who").hidden = true;
       if (deniedPending) { show("denied"); return; }
       show("gate");
@@ -331,7 +430,8 @@ if (!CONFIG_READY){
     }
     const email = (user.email || "").toLowerCase();
     if (email !== ALLOWED_EMAIL || !user.emailVerified){
-      if (unsubscribe) { unsubscribe(); unsubscribe = null; }
+      stopListeners();
+      currentUser = null;
       deniedPending = true;
       show("denied");
       try { await signOut(auth); } catch (e) {}
@@ -339,53 +439,208 @@ if (!CONFIG_READY){
       return;
     }
     deniedPending = false;
+    currentUser = user;
     $("whoEmail").textContent = user.email;
     $("who").hidden = false;
     show("panel");
     startLive();
+    startHistory();
   });
 
   /* ---------- live values ---------- */
   function startLive(){
     if (unsubscribe) return;
-    setStatus($("liveStatus"), "بيقرا…", "wait");
     unsubscribe = onSnapshot(globalRef, (snap) => {
       latest = snap.exists() ? snap.data() : {};
       render(latest);
-      setStatus($("liveStatus"), "محدّث " + nowTime(), "ok");
     }, (e) => {
-      setStatus($("liveStatus"), humanError(e), "err");
+      setStatus($("minStatus"), humanError(e), "err");
+    });
+  }
+
+  const LOCAL_KEY = "loadly_console_history";
+
+  function readLocalHistory(){
+    try { return JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]"); } catch (e) { return []; }
+  }
+  function writeLocalHistory(row){
+    const rows = readLocalHistory();
+    rows.unshift(row);
+    try { localStorage.setItem(LOCAL_KEY, JSON.stringify(rows.slice(0, 10))); } catch (e) {}
+    return rows.slice(0, 10);
+  }
+  function useLocalHistory(e){
+    histMode = "local";
+    if (unsubscribeHist) { try { unsubscribeHist(); } catch (err) {} unsubscribeHist = null; }
+    renderHistory(readLocalHistory());
+    setStatus($("histStatus"),
+      "السجل محفوظ على الجهاز ده بس لحد ما تتضاف صلاحية " + HISTORY_COLLECTION + " في Firestore." +
+      (e ? " (" + humanError(e) + ")" : ""), "wait");
+  }
+
+  function startHistory(){
+    if (unsubscribeHist) return;
+    unsubscribeHist = onSnapshot(historyQuery, (snap) => {
+      if (histMode === "local") return;
+      renderHistory(snap.docs.map(d => d.data()));
+      setStatus($("histStatus"), "", "");
+    }, (e) => {
+      useLocalHistory(e);
     });
   }
 
   function render(data){
     const enabled = data.enabled === true;
+    const message = (typeof data.message === "string") ? data.message : "";
+    const minV = (typeof data.minVersionCode === "number") ? data.minVersionCode : null;
+    const banner = (typeof data.banner === "string") ? data.banner : "";
+
+    /* switch */
     const sw = $("enabledSwitch");
     sw.disabled = false;
     sw.setAttribute("aria-checked", enabled ? "true" : "false");
     const t = $("stateTxt");
     t.textContent = enabled ? "التطبيق شغال" : "التطبيق مقفول";
     t.className = "state-txt " + (enabled ? "on" : "off");
-    $("stateNote").textContent = enabled ? "المستخدمين بيدخلوا التطبيق عادي." : "التطبيق واقف للناس، والرسالة اللي تحت هي اللي بتظهر لهم.";
+    $("stateNote").textContent = enabled
+      ? "المستخدمين بيدخلوا التطبيق عادي."
+      : "التطبيق واقف للناس، والرسالة اللي تحت هي اللي بتظهر لهم.";
 
-    $("liveEnabled").textContent = (typeof data.enabled === "boolean") ? String(data.enabled) : "مش متسجّلة";
-    $("liveMessage").textContent = (typeof data.message === "string" && data.message) ? data.message : "—";
-    $("liveMin").textContent = (typeof data.minVersionCode === "number") ? String(data.minVersionCode) : "مش متسجّل";
+    /* inputs */
+    if (document.activeElement !== $("messageInput")) $("messageInput").value = message;
+    if (document.activeElement !== $("minVersionInput")) $("minVersionInput").value = (minV === null) ? "" : String(minV);
+    if (document.activeElement !== $("bannerInput")) $("bannerInput").value = banner;
 
-    if (document.activeElement !== $("messageInput")) $("messageInput").value = (data.message || "");
-    if (document.activeElement !== $("minVersionInput")) $("minVersionInput").value =
-      (typeof data.minVersionCode === "number") ? String(data.minVersionCode) : "";
     $("saveMessageBtn").disabled = false;
     $("saveMinBtn").disabled = false;
+    $("saveBannerBtn").disabled = false;
+    $("clearBannerBtn").disabled = (banner === "");
+
+    /* blocked preview */
+    $("blockedHead").textContent = BLOCKED_HEADING;
+    $("blockedMsg").textContent = message || "مفيش رسالة مكتوبة — المستخدم هيشوف العنوان لوحده.";
+
+    /* update preview */
+    $("updateMsg").textContent = message || "مفيش رسالة مكتوبة.";
+    $("updateMeta").textContent = (minV === null)
+      ? "أقل إصدار مش متسجّل."
+      : "أقل إصدار مسموح: " + minV + " · الإصدار المنشور دلوقتي: " + CURRENT_VERSION_CODE;
+
+    renderPreview(enabled, message, minV, banner);
+  }
+
+  function renderPreview(enabled, message, minV, banner){
+    const pill = $("pvStatePill");
+    const empty = $("pvEmpty");
+    const skel = $("pvSkeleton");
+    const pvBanner = $("pvBanner");
+    const note = $("pvNote");
+
+    pvBanner.hidden = !banner;
+    pvBanner.textContent = banner;
+
+    const needsUpdate = (minV !== null && minV > CURRENT_VERSION_CODE);
+
+    if (!enabled){
+      pill.className = "pv-state b"; pill.textContent = "مقفول";
+      empty.hidden = false; skel.hidden = true;
+      empty.innerHTML = '<span class="big">' + BLOCKED_HEADING + '</span><span>' + (message ? escapeHtml(message) : "مفيش رسالة") + '</span>';
+      note.textContent = "المستخدم مش هيقدر يستخدم التطبيق، وهيشوف العنوان والرسالة اللي فوق.";
+    } else if (needsUpdate){
+      pill.className = "pv-state u"; pill.textContent = "محتاج تحديث";
+      empty.hidden = false; skel.hidden = true;
+      empty.innerHTML = '<span class="big">محتاج تحديث</span><span>' + (message ? escapeHtml(message) : "مفيش رسالة") + '</span>';
+      note.textContent = "أقل إصدار مسموح (" + minV + ") أكبر من الإصدار المنشور (" + CURRENT_VERSION_CODE + ")، فكل المستخدمين هيتطلبوا التحديث.";
+    } else {
+      pill.className = "pv-state n"; pill.textContent = "شغال";
+      empty.hidden = false; skel.hidden = false;
+      empty.innerHTML = '<span class="big">التطبيق شغال</span><span>المستخدم بيدخل عادي</span>';
+      note.textContent = banner
+        ? "الشريط اللي فوق ظاهر للمستخدم في الشاشة الرئيسية."
+        : "مفيش بانر، ومفيش رسالة بتظهر.";
+    }
+
+    $("pvRaw").textContent =
+      "enabled=" + String(enabled) +
+      " · minVersionCode=" + (minV === null ? "null" : minV) +
+      " · banner=" + JSON.stringify(banner);
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+
+  /* ---------- history ---------- */
+  const FIELD_LABEL = { enabled:"الحالة", message:"الرسالة", minVersionCode:"أقل إصدار", banner:"البانر" };
+
+  function fmtTime(row){
+    try {
+      let d = null;
+      if (row && row.at && row.at.toDate) d = row.at.toDate();
+      else if (row && row.atLocal) d = new Date(row.atLocal);
+      if (!d) return "—";
+      return d.toLocaleString("ar-EG", {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"});
+    } catch (e) { return "—"; }
+  }
+  function fmtVal(v){
+    if (v === null || v === undefined) return "—";
+    if (typeof v === "boolean") return v ? "شغال" : "مقفول";
+    const s = String(v);
+    if (s === "") return "فاضي";
+    return s.length > 40 ? s.slice(0, 40) + "…" : s;
+  }
+
+  function renderHistory(rows){
+    const box = $("histList");
+    if (!rows.length){
+      box.innerHTML = '<div class="hist-empty">مفيش تغييرات متسجّلة لسه.</div>';
+      return;
+    }
+    box.innerHTML = rows.map(r => {
+      const label = FIELD_LABEL[r.field] || r.field || "—";
+      const from = fmtVal(r.from), to = fmtVal(r.to);
+      return '<div class="hist-row">' +
+        '<div class="when">' + fmtTime(r) + '</div>' +
+        '<div class="what"><b>' + label + '</b><span class="arrow">←</span>' + to +
+        '<span class="note"> (كان: ' + from + ')</span></div>' +
+        '</div>';
+    }).join("");
   }
 
   /* ---------- writes ---------- */
-  async function write(fields, btn, statusEl, okText){
+  async function logChange(field, from, to){
+    const row = {
+      field: field,
+      from: (from === undefined ? null : from),
+      to: (to === undefined ? null : to),
+      by: currentUser ? currentUser.email : null,
+      atLocal: new Date().toISOString()
+    };
+    if (histMode === "local"){
+      renderHistory(writeLocalHistory(row));
+      return;
+    }
+    try {
+      await addDoc(collection(db, HISTORY_COLLECTION), {
+        at: serverTimestamp(),
+        field: row.field, from: row.from, to: row.to, by: row.by
+      });
+    } catch (e) {
+      // الحفظ نفسه نجح. بنسجّل التغيير محلياً ونقولها صريحة على الشاشة.
+      renderHistory(writeLocalHistory(row));
+      histMode = "local";
+      setStatus($("histStatus"),
+        "التغيير اتحفظ، بس السجل اتكتب على الجهاز ده بس (" + humanError(e) + ").", "wait");
+    }
+  }
+
+  async function write(fields, btn, statusEl, okText, logField, fromVal, toVal){
     if (btn){ btn.disabled = true; }
     setStatus(statusEl, "بيحفظ…", "wait");
     try {
       await setDoc(globalRef, fields, { merge: true });
       setStatus(statusEl, okText + " · " + nowTime(), "ok");
+      await logChange(logField, fromVal, toVal);
     } catch (e) {
       setStatus(statusEl, "ماحصلش الحفظ: " + humanError(e), "err");
     } finally {
@@ -396,14 +651,16 @@ if (!CONFIG_READY){
   $("enabledSwitch").addEventListener("click", async () => {
     const sw = $("enabledSwitch");
     const next = sw.getAttribute("aria-checked") !== "true";
+    const was = (latest && typeof latest.enabled === "boolean") ? latest.enabled : false;
     sw.setAttribute("aria-checked", next ? "true" : "false");
     sw.disabled = true;
     setStatus($("enabledStatus"), "بيحفظ…", "wait");
     try {
       await setDoc(globalRef, { enabled: next }, { merge: true });
       setStatus($("enabledStatus"), (next ? "اتفتح التطبيق" : "اتقفل التطبيق") + " · " + nowTime(), "ok");
+      await logChange("enabled", was, next);
     } catch (e) {
-      sw.setAttribute("aria-checked", next ? "false" : "true");   // رجّع الحالة القديمة
+      sw.setAttribute("aria-checked", next ? "false" : "true");
       setStatus($("enabledStatus"), "ماحصلش الحفظ: " + humanError(e), "err");
     } finally {
       sw.disabled = false;
@@ -412,7 +669,8 @@ if (!CONFIG_READY){
 
   $("saveMessageBtn").addEventListener("click", () => {
     const msg = $("messageInput").value.trim();
-    write({ message: msg }, $("saveMessageBtn"), $("messageStatus"), "اتحفظت الرسالة");
+    const was = (latest && typeof latest.message === "string") ? latest.message : "";
+    write({ message: msg }, $("saveMessageBtn"), $("messageStatus"), "اتحفظت الرسالة", "message", was, msg);
   });
 
   $("saveMinBtn").addEventListener("click", () => {
@@ -422,7 +680,24 @@ if (!CONFIG_READY){
       setStatus($("minStatus"), "اكتب رقم صحيح (versionCode) قبل الحفظ.", "err");
       return;
     }
-    write({ minVersionCode: num }, $("saveMinBtn"), $("minStatus"), "اتحفظ أقل إصدار: " + num);
+    const was = (latest && typeof latest.minVersionCode === "number") ? latest.minVersionCode : null;
+    write({ minVersionCode: num }, $("saveMinBtn"), $("minStatus"), "اتحفظ أقل إصدار: " + num, "minVersionCode", was, num);
+  });
+
+  $("saveBannerBtn").addEventListener("click", () => {
+    const val = $("bannerInput").value.trim();
+    const was = (latest && typeof latest.banner === "string") ? latest.banner : "";
+    if (val === was){
+      setStatus($("bannerStatus"), "مفيش تغيير في البانر.", "wait");
+      return;
+    }
+    write({ banner: val }, $("saveBannerBtn"), $("bannerStatus"),
+      val ? "اتحفظ البانر" : "البانر بقى فاضي", "banner", was, val);
+  });
+
+  $("clearBannerBtn").addEventListener("click", () => {
+    const was = (latest && typeof latest.banner === "string") ? latest.banner : "";
+    write({ banner: "" }, $("clearBannerBtn"), $("bannerStatus"), "اتمسح البانر", "banner", was, "");
   });
 
   /* ---------- notifications composer ---------- */
