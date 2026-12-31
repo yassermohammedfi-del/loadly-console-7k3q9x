@@ -88,6 +88,10 @@ textarea.field{min-height:84px;resize:vertical;line-height:1.7}
 .seen .head{font-size:1.05rem;font-weight:900;color:var(--navy);margin-bottom:6px}
 .seen .msg{font-size:.9rem;color:var(--navy-soft);white-space:pre-wrap}
 .seen.off{background:#FFF3F1;border-color:rgba(208,69,59,.25)}
+.seen .lock{color:var(--red);display:flex;justify-content:center;margin-bottom:6px}
+.seen .lock svg{width:34px;height:34px}
+.lock-big{color:var(--red);display:flex;justify-content:center}
+.lock-big svg{width:34px;height:34px}
 .seen.upd{background:#FFF8E4;border-color:rgba(242,193,78,.5)}
 /* preview phone */
 .preview-wrap{display:grid;grid-template-columns:220px 1fr;gap:22px;align-items:start}
@@ -200,7 +204,7 @@ footer{margin-top:26px;font-size:.74rem;color:#8A98A4;text-align:center}
     <!-- 1. حالة التطبيق -->
     <div class="card">
       <h2>حالة التطبيق</h2>
-      <p class="hint">المفتاح ده بيقفل التطبيق للناس أو يشغّله، والرسالة هي اللي بتظهر لهم. الحفظ بيحصل لحظة ما تغيّر.</p>
+      <p class="hint">المفتاح ده بيقفل التطبيق للناس أو يشغّله. الحفظ بيحصل لحظة ما تغيّر.</p>
       <div class="switch-row">
         <button class="switch" id="enabledSwitch" role="switch" aria-checked="false" aria-label="حالة التطبيق" disabled></button>
         <div>
@@ -210,15 +214,18 @@ footer{margin-top:26px;font-size:.74rem;color:#8A98A4;text-align:center}
       </div>
       <p class="status" id="enabledStatus" role="status"></p>
 
-      <label class="note" for="messageInput" style="display:block;margin-top:16px;margin-bottom:6px;font-weight:800">الرسالة اللي بتظهر للمستخدم</label>
+      <label class="note" for="messageInput" style="display:block;margin-top:16px;margin-bottom:6px;font-weight:800">رسالة شاشة التحديث</label>
+      <p class="note" style="margin-bottom:8px">الرسالة دي بتظهر في شاشة التحديث بس. لما التطبيق يكون مقفول، المستخدم بيشوف العنوان لوحده من غير رسالة.</p>
       <textarea class="field" id="messageInput" placeholder="مثال: التطبيق متوقف مؤقتاً للصيانة، رجّع بعد شوية."></textarea>
       <div class="row"><button class="btn btn-primary" id="saveMessageBtn" disabled>حفظ الرسالة</button></div>
       <p class="status" id="messageStatus" role="status"></p>
 
       <div class="seen off" id="blockedPreview">
-        <div class="lbl">زي ما المستخدم هيشوفها لما التطبيق يكون مقفول</div>
-        <div class="head" id="blockedHead">التطبيق مقفل بواسطة المطور</div>
-        <div class="msg" id="blockedMsg">—</div>
+        <div class="lbl">زي ما المستخدم هيشوفها لما التطبيق يكون مقفول — العنوان ده وبس، من غير أي رسالة</div>
+        <div class="lock" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        </div>
+        <div class="head" id="blockedHead">التطبيق اتقفل بواسطة المطور</div>
       </div>
     </div>
 
@@ -335,7 +342,7 @@ const HISTORY_COLLECTION = "config_history";
 /* versionCode للإصدار المنشور حالياً — بيتغيّر لما تنشر نسخة جديدة */
 const CURRENT_VERSION_CODE = 15;
 /* العنوان اللي التطبيق بيعرضه لما يكون مقفول (زي ما هو في التطبيق) */
-const BLOCKED_HEADING = "التطبيق مقفل بواسطة المطور";
+const BLOCKED_HEADING = "التطبيق اتقفل بواسطة المطور";
 /* ========================================================================= */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
@@ -504,7 +511,7 @@ if (!CONFIG_READY){
     t.className = "state-txt " + (enabled ? "on" : "off");
     $("stateNote").textContent = enabled
       ? "المستخدمين بيدخلوا التطبيق عادي."
-      : "التطبيق واقف للناس، والرسالة اللي تحت هي اللي بتظهر لهم.";
+      : "التطبيق واقف للناس، وهيشوفوا سطر واحد: " + BLOCKED_HEADING + ".";
 
     /* inputs */
     if (document.activeElement !== $("messageInput")) $("messageInput").value = message;
@@ -516,9 +523,8 @@ if (!CONFIG_READY){
     $("saveBannerBtn").disabled = false;
     $("clearBannerBtn").disabled = (banner === "");
 
-    /* blocked preview */
+    /* blocked preview: the heading only, no message */
     $("blockedHead").textContent = BLOCKED_HEADING;
-    $("blockedMsg").textContent = message || "مفيش رسالة مكتوبة — المستخدم هيشوف العنوان لوحده.";
 
     /* update preview */
     $("updateMsg").textContent = message || "مفيش رسالة مكتوبة.";
@@ -544,8 +550,8 @@ if (!CONFIG_READY){
     if (!enabled){
       pill.className = "pv-state b"; pill.textContent = "مقفول";
       empty.hidden = false; skel.hidden = true;
-      empty.innerHTML = '<span class="big">' + BLOCKED_HEADING + '</span><span>' + (message ? escapeHtml(message) : "مفيش رسالة") + '</span>';
-      note.textContent = "المستخدم مش هيقدر يستخدم التطبيق، وهيشوف العنوان والرسالة اللي فوق.";
+      empty.innerHTML = '<span class="lock-big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span class="big">' + BLOCKED_HEADING + '</span>';
+      note.textContent = "المستخدم مش هيقدر يستخدم التطبيق، وهيشوف السطر ده لوحده من غير أي رسالة.";
     } else if (needsUpdate){
       pill.className = "pv-state u"; pill.textContent = "محتاج تحديث";
       empty.hidden = false; skel.hidden = true;
